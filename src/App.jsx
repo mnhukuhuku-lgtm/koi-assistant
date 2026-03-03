@@ -308,16 +308,17 @@ const verifyAndSaveKey = async () => {
   // ════ APIキーモーダル ══════════════════════════
   const ApiKeyModal = () => (
     <div style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.75)", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 100, padding: "24px" }}>
-      <GlassCard style={{ maxWidth: "380px", width: "100%" }}>
-        <div style={{ fontSize: "15px", fontWeight: "700", marginBottom: "8px" }}>🔑 Anthropic APIキー設定</div>
-        <div style={{ fontSize: "12px", color: "rgba(240,230,255,0.5)", marginBottom: "16px", lineHeight: "1.6" }}>
+      <GlassCard style={{ maxWidth: "380px", width: "100%", borderColor: "rgba(200,75,255,0.3)" }}>
+        <div style={{ fontSize: "15px", fontWeight: "700", marginBottom: "8px", color: "#f0e6ff" }}>🔑 Anthropic APIキー設定</div>
+        <div style={{ fontSize: "12px", color: "rgba(240,230,255,0.75)", marginBottom: "16px", lineHeight: "1.8" }}>
           キーはこのブラウザにのみ保存されます。<br />
-          <a href="https://console.anthropic.com" target="_blank" rel="noreferrer" style={{ color: "rgba(200,100,255,0.7)" }}>console.anthropic.com</a> から取得できます。
+          <a href="https://console.anthropic.com" target="_blank" rel="noreferrer" style={{ color: "rgba(200,100,255,0.7)" }}>console.anthropic.com</a> から取得できます。<br />
+          取得方法の詳細は<a href="/guide.html" target="_blank" rel="noreferrer" style={{ color: "rgba(200,100,255,0.7)" }}>こちら</a>
         </div>
         <Input value={apiKeyInput} onChange={(e) => setApiKeyInput(e.target.value)} placeholder="sk-ant-..." type="password" onKeyDown={(e) => e.key === "Enter" && verifyAndSaveKey()} />
         {apiKeyError && <div style={{ fontSize: "11px", color: "#ff6b6b", marginTop: "6px" }}>{apiKeyError}</div>}
         <div style={{ display: "flex", gap: "8px", marginTop: "12px" }}>
-          <GlassButton onClick={verifyAndSaveKey} color="#c84bff" disabled={apiKeyVerifying || !apiKeyInput.trim()} style={{ flex: 1 }}>{apiKeyVerifying ? "確認中..." : "保存"}</GlassButton>
+          <GlassButton onClick={verifyAndSaveKey} color="#c84bff" disabled={apiKeyVerifying || !apiKeyInput.trim()} style={{ flex: 1, color: "#f0e6ff", fontWeight: "700" }}>{apiKeyVerifying ? "確認中..." : "保存"}</GlassButton>
           {apiKey && <GlassButton onClick={() => setShowApiKeyModal(false)} color="#666" style={{ flex: 1 }}>キャンセル</GlassButton>}
         </div>
       </GlassCard>
@@ -349,7 +350,7 @@ const verifyAndSaveKey = async () => {
         ))}
       </div>
 
-      <div style={{ padding: "20px", maxWidth: "600px", margin: "0 auto" }}>
+      <div style={{ maxWidth: "100%", margin: "0 auto", padding: "0 20px" }}>
 
         {/* ── Page 1: 自分のプロフィール ── */}
         {page === 0 && (

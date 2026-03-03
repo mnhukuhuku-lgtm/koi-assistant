@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APIキー取得方法 | Koi Assistant</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+      background: linear-gradient(135deg, #1a0533 0%, #0d1b2a 50%, #1a0533 100%);
+      color: #f0e6ff;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+    .container { max-width: 680px; margin: 0 auto; }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .logo {
+      background: linear-gradient(135deg, #c84bff, #ff4b8b);
+      border-radius: 20px;
+      width: 64px; height: 64px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px;
+      margin: 0 auto 16px;
+    }
+    .header h1 { font-size: 22px; font-weight: 800; margin-bottom: 8px; }
+    .header p { font-size: 13px; color: rgba(200,100,255,0.7); line-height: 1.6; }
+
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(200,75,255,0.2);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .step-num {
+      background: linear-gradient(135deg, #c84bff, #ff4b8b);
+      border-radius: 50%;
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step-title { font-size: 16px; font-weight: 700; }
+    .step-desc {
+      font-size: 13px;
+      color: rgba(240,230,255,0.7);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+    .step-desc a {
+      color: #c84bff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .step-desc a:hover { text-decoration: underline; }
+
+    .img-placeholder {
+      background: rgba(200,75,255,0.08);
+      border: 2px dashed rgba(200,75,255,0.3);
+      border-radius: 12px;
+      padding: 40px 20px;
+      text-align: center;
+      color: rgba(200,100,255,0.5);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    .img-placeholder .icon { font-size: 32px; margin-bottom: 8px; }
+
+    .screenshot {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid rgba(200,75,255,0.2);
+      margin-top: 12px;
+      display: block;
+    }
+
+    .tip {
+      background: rgba(255,75,139,0.1);
+      border: 1px solid rgba(255,75,139,0.3);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: rgba(255,150,180,0.9);
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+    .tip strong { color: #ff4b8b; }
+
+    .back-btn {
+      display: block;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(200,75,255,0.3), rgba(255,75,139,0.3));
+      border: 1px solid rgba(200,75,255,0.5);
+      border-radius: 12px;
+      padding: 14px;
+      color: #f0e6ff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      margin-top: 8px;
+      transition: opacity 0.2s;
+    }
+    .back-btn:hover { opacity: 0.8; }
+
+    .warning {
+      background: rgba(255,200,0,0.08);
+      border: 1px solid rgba(255,200,0,0.3);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: rgba(255,220,100,0.9);
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">💘</div>
+      <h1>APIキー取得方法</h1>
+      <p>Koi Assistant を使うには<br>Anthropic の APIキーが必要です。<br>以下の手順で5分で取得できます！</p>
+    </div>
+
+    <!-- Step 1 -->
+    <div class="card">
+      <div class="step-header">
+        <div class="step-num">1</div>
+        <div class="step-title">Anthropic のアカウントを作成</div>
+      </div>
+      <div class="step-desc">
+        <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a> にアクセスして、メールアドレスでアカウントを作成してください。Googleアカウントでのログインも可能です。
+      </div>
+      <img src="/img/zero.png" alt="Billing画面1" class="screenshot" />
+
+    <!-- Step 2 -->
+    <div class="card">
+      <div class="step-header">
+        <div class="step-num">2</div>
+        <div class="step-title">Billing でクレジットをチャージ</div>
+      </div>
+      <div class="step-desc">
+        ログイン後、左メニューの <strong>「Billing」</strong> をクリックして、<strong>「Buy credits」</strong> から最低 $5 をチャージします。クレジットカードが必要です。<br><br>
+        チャージはプリペイド方式なので、<strong>残高がゼロになったら自動的に止まります。オートチャージは設定しない限りされないのでご安心ください。</strong>
+      </div>
+      <img src="/img/first.png" alt="Billing画面1" class="screenshot" />
+      <img src="/img/second.png" alt="Billing画面2" class="screenshot" />
+      <div class="tip">
+        <strong>💡 コスト目安：</strong> $5 で毎日10回使っても1〜2ヶ月持ちます。残高がゼロになったら止まるだけで、自動課金はされません。
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="card">
+      <div class="step-header">
+        <div class="step-num">3</div>
+        <div class="step-title">API キーを作成</div>
+      </div>
+      <div class="step-desc">
+        左メニューの <strong>「API keys」</strong> をクリックし、<strong>「Create Key」</strong> ボタンを押します。キーの名前は何でもOKです。
+      </div>
+      <img src="/img/third.png" alt="APIキー作成1" class="screenshot" />
+      <img src="/img/fourth.png" alt="APIキー作成2" class="screenshot" />
+      <img src="/img/fifth.png" alt="APIキー作成3" class="screenshot" />
+      <div class="warning">
+        ⚠️ <strong>重要：</strong>作成直後の <code>sk-ant-...</code> から始まる文字列は一度しか表示されません。必ずコピーしてください！
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="card">
+      <div class="step-header">
+        <div class="step-num">4</div>
+        <div class="step-title">Koi Assistant に貼り付け</div>
+      </div>
+      <div class="step-desc">
+        Koi Assistant を開くと APIキー入力画面が表示されます。コピーした <code>sk-ant-...</code> を貼り付けて「保存」を押せば完了です！
+      </div>
+      <div class="tip">
+        <strong>🔒 セキュリティ：</strong> APIキーはあなたのブラウザにのみ保存されます。外部サーバーには送信されません。
+      </div>
+    </div>
+
+    <a href="/" class="back-btn">💘 Koi Assistant を使ってみる</a>
+
+  </div>
+</body>
+</html>
