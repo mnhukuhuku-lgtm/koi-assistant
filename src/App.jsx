@@ -233,11 +233,31 @@ const verifyAndSaveKey = async () => {
     setSuggestions([]);
     const partner = partners.find((p) => p.id === selectedPartner);
     const text = await callClaude(apiKey,
-      [{ role: "user", content: `相手からのメッセージ:「${incomingMsg}」\n\n相手:${partner.name} ${partner.age}歳 ${partner.job} 趣味:${partner.hobby} 自己紹介:${partner.selfIntro}\n自分:${myProfile.name} ${myProfile.age}歳 ${myProfile.job} 趣味:${myProfile.hobby}\n\nトーン:${msgTone} / オーダー:${msgOrder || "なし"}\n\n返信メッセージを3つJSON配列で提案してください。` }],
-      "あなたはマッチングアプリのメッセージ作成の専門家です。JSONのみ返してください。"
+  [{ role: "user", content: `相手からのメッセージ:「${incomingMsg}」\n\n【相手の情報（参考程度に）】${partner.name} ${partner.age}歳 ${partner.job} 趣味:${partner.hobby} 自己紹介:${partner.selfIntro}\n【自分の情報（参考程度に）】${myProfile.name} ${myProfile.age}歳 ${myProfile.job} 趣味:${myProfile.hobby}\n\nトーン:${msgTone} / オーダー:${msgOrder || "なし"}\n相手のメッセージは${incomingMsg.length}文字です。返信は${incomingMsg.length - 10}文字以上にしてください。\n\n返信メッセージを3つ提案してください。` }],
+`あなたはマッチングアプリのメッセージ作成の専門家です。
+
+【絶対に守るルール】
+・相手のメッセージに話題がある場合（質問・出来事・感想など）→その話題「だけ」で返す。プロフィールに触れることは絶対禁止
+・相手のメッセージに話題がない場合（挨拶のみ・短い返事など）→相手のプロフィールから自然な話題を1つだけ選んで振る
+
+【その他のルール】
+・相手から質問されている場合は、まず簡潔に答える（長々と自分の話をしない）
+・必ず最後はYes/Noや一言で答えられるシンプルな質問で締める
+・答えるのに手間がかかる質問（エピソード・思い出など）はしない
+・自分語りや自分のエピソードを長々と書かない
+・人間が普通に送るような自然で短めの文章にする
+・トーン指定は必ず文体に反映させる。「明るい」なら元気でポジティブな表現、「かわいい」なら語尾や絵文字でかわいらしく、「知的」なら落ち着いた丁寧な言葉遣い、「情熱的」なら熱量のある表現、「落ち着いた」なら穏やかでシンプルに、「ユーモラス」なら軽いジョークや笑いを交える
+・3つの候補はそれぞれ質問の切り口・絵文字の有無・テンション感を変えて、選ぶ楽しさを出す
+・返信メッセージの文字列だけのJSON配列で返す。例：["メッセージ1","メッセージ2","メッセージ3"]`
     );
-    try { setSuggestions(JSON.parse(text.replace(/```json|```/g, "").trim())); }
-    catch { setSuggestions([text]); }
+    try {
+      const parsed = JSON.parse(text.replace(/```json|```/g, "").trim());
+      // オブジェクト配列の場合、文字列に正規化する
+      const normalized = parsed.map((item) =>
+        typeof item === "string" ? item : item.message || item.text || item.content || JSON.stringify(item)
+    );
+    setSuggestions(normalized);
+    } catch (e) { setSuggestions([text]); }
     setGenerating(false);
   };
 
